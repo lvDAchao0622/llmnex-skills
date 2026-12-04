@@ -22,7 +22,16 @@ metadata:
 
 模型从平台实时拉取（按 key 的分组过滤），按以下优先级确定使用哪个模型：
 
-1. 用户对话中明确点名（如"用 pro 画""用 flash""用 nano banana"）→ agent 翻译为 `--model` 参数。匹配规则：精确 id → 别名（内置 pro/flash/nano-banana/banana + config 可扩展）→ 唯一前缀 → 唯一子串；匹配到多个时报错列出候选项，agent 让用户二选一
+| 用户说了什么 | 你做什么 |
+|---|---|
+| "用 pro / flash / nano banana 画" | 翻译成 `--model pro` 等传给脚本 |
+| 点名的模型不存在 | 不猜。把报错附带的可用列表给用户，让用户选 |
+| 没提模型 | 不传 `--model`，脚本自己走回退链 |
+| 脚本自动选了模型（非用户点名） | 转述 `metadata.model` 与 `routing_reason`，让用户知道实际用了什么 |
+
+回退链（未传 `--model` 时脚本内部执行）：
+
+1. 用户对话中明确点名（如"用 pro 画""用 flash""用 nano banana"）→ agent 翻译为 `--model` 参数。匹配规则：精确 id → 别名（内置 pro/flash/nano-banana/banana + config 可扩展）→ 唯一前缀 → 唯一子串；匹配到多个时报错列出候选项，agent 让用户选择
 2. 配置文件 `default_model`（客户可选自配，多数客户没有）
 3. 内置候选列表 ∩ 当前可用列表（按候选顺序取第一个命中；内置候选由 skill 维护方按平台定价排序，最便宜的排最前）
 4. 启发式：可用列表中 id 含 flash/mini/lite 的第一个
@@ -35,7 +44,7 @@ metadata:
 1. 确认 key 已配置（见配置节）。缺少 key 时脚本会给出三种配置方式指引；如需 agent 代为保存 key，必须用户明确说"保存这个 API Key"。
 2. 提取参数并运行 `node scripts/generate.js ...`（以本 SKILL.md 所在目录为基准）。复杂参数可先加 `--dry-run` 预览路由结果和端点，不发请求、不读 key。
 3. 解析 stdout JSON：`images[].local_path` 为本地文件路径，`metadata.model` 为实际使用的模型，`metadata.routing_reason` 为路由原因。stderr 是给人看的进度，不是数据。
-4. 将图片本地路径展示给用户。如 `metadata.text_note` 非空，说明模型附带文字回复，转述给用户。
+4. 将图片本地路径展示给用户。如 `metadata.text_note` 非空，说明模型附带文字回复，转述给用户。图片落盘位置：默认 `~/Desktop/llmnex-images/<YYYY-MM-DD>/`，图片旁附同名 metadata.json；环境变量 `LLMNEX_SAVE_PATH` 可改根目录。向用户报路径时直接引用 stdout 里的 `local_path`，不要自己拼。
 
 ## 输入参数
 
@@ -76,7 +85,7 @@ metadata:
 
 ## 配置
 
-Key 的三种配置方式（优先级从高到低）与配置文件格式见 [CONFIG.md](references/CONFIG.md)。
+Key 的三种配置方式（优先级从高到低）、配置文件格式与可覆盖的环境变量见 [CONFIG.md](references/CONFIG.md)。
 
 ## 验证
 

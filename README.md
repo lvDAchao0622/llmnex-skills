@@ -18,6 +18,12 @@
 npx skills add https://github.com/lvDAchao0622/llmnex-skills -s llmnex-image-skill
 ```
 
+### 让 AI 帮你装
+
+不想敲命令，把下面这段话直接发给你的 agent（WorkBuddy / Claude Code 等）：
+
+> 把 llmnex-image-skill 装到你自己能读取的 Skills 目录：`npx skills add https://github.com/lvDAchao0622/llmnex-skills -s llmnex-image-skill`。安装完成后，确认 `SKILL.md` 文件存在。
+
 ## 配置
 
 唯一必配项：LLMNEX 平台的 API Key（安装后在 agent 对话里说"保存生图 API Key：sk-xxx"即可）。

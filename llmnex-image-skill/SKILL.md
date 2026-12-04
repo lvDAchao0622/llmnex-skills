@@ -1,18 +1,37 @@
 ---
 name: llmnex-image-skill
+display_name: LLMNEX 图片生成
+display_name_en: LLMNEX Image Generation
+description: 通过 LLMNEX 平台生成图片，Gemini 与 OpenAI 双协议模型自动路由；用户要求生图、画图、文生图、图生图、参考图编辑且未指定其他工具时使用。需 LLMNEX API Key（注册与购买见 https://cn.llmnex.com ）。不用于视频生成。
+description_zh: 通过 LLMNEX 平台生成图片。支持 Gemini 协议（gemini-3-pro-image、nano-banana 系）与 OpenAI 协议（gpt-image、imagen 等）模型，按模型 id 自动路由；单次生成一张，多张由 agent 循环调用。使用需 LLMNEX API Key，注册与购买见官网 https://cn.llmnex.com 。
+description_en: Generate images via the LLMNEX platform. Routes between Gemini-protocol models (gemini-3-pro-image, nano-banana) and OpenAI-protocol models (gpt-image, imagen) by model id; one image per call. Requires an LLMNEX API key — register or purchase at https://cn.llmnex.com . Not for video generation.
+examples_zh:
+- 画一只坐在月球上的猫
+- 用 pro 模型生成一张 16:9 的赛博朋克城市
+- 把这张图改成水彩风格
+examples_en:
+- Draw a cat sitting on the moon
+- Generate a 16:9 cyberpunk city with the pro model
+- Turn this image into watercolor style
 version: 1.0.0
+author: llmnex
 license: MIT
-description: |
-  通过 LLMNEX 平台生成图片。支持 Gemini 协议生图模型（gemini-3-pro-image / gemini-3.1-flash-image / nano-banana 系）与 OpenAI 协议生图模型（gpt-image / imagen 等），按模型 id 自动路由协议。用户要求生图、画图、文生图、图生图、参考图编辑且未指定其他工具时，默认使用本 skill。单次调用生成一张图；多张图由 agent 循环调用。由随包脚本执行，不用于视频生成。
 metadata:
-  author: llmnex
   category: ai/image-generation
-  runtime: Node.js 18+（需能访问 https://cn.llmnex.com）
+  runtime: Node.js 18+
 ---
 
 # LLMNEX 图片生成
 
 通过 `scripts/generate.js` 调用 LLMNEX 平台生图接口。baseUrl 固定为 `https://cn.llmnex.com`（代码内置，不可配置）。模型清单每次运行时从平台实时拉取（`GET /v1/models`，免费接口），失败时回退当日缓存。API Key 来自用户配置，不要要求用户把密钥粘贴到聊天中。
+
+## 获取 API Key
+
+本技能为 LLMNEX 平台的客户端工具，调用按平台计费。用户没有 Key 或询问 Key 从哪来、如何购买/充值时：
+
+1. 告知用户前往官网 **https://cn.llmnex.com/** 注册账号、购买或领取 API Key；平台的价格、套餐、发票等商务问题均以官网为准，本技能不代答、不代购。
+2. 用户拿到 Key 后，按下方「配置」节协助配置；用户明确说"保存这个 API Key"才落盘。
+3. 不要把官网以外的渠道说成官方购买入口；不要在对话中索要或复述用户的 Key。
 
 ## 执行入口
 
@@ -75,6 +94,8 @@ metadata:
 4. 用户要"一张图里有多个画面"（四格/九宫格）：**不拆分调用**，把布局要求写进 prompt 一次生成
 
 ## 安全边界与计费护栏
+
+- 平台账号、价格、套餐等商务问题统一引导官网 https://cn.llmnex.com/，本技能只负责调用
 
 - **生成失败不自动重试**：按次计费平台，重试 = 重复扣费。失败时把错误转述给用户，由用户决定是否重试
 - baseUrl 代码内置白名单，不可通过参数/环境变量改地址

@@ -773,7 +773,9 @@ async function main() {
 
 function noKeyError() {
   return Object.assign(new Error(
-    '未检测到 LLMNEX API Key。三种配置方式：\n' +
+    '未检测到 LLMNEX API Key。\n' +
+    '获取 Key：前往官网 https://cn.llmnex.com/ 注册并购买（价格、套餐以官网为准）\n' +
+    '拿到 Key 后三种配置方式：\n' +
     '  1. 本次临时：调用时加 --api-key sk-xxxx\n' +
     '  2. 环境变量：LLMNEX_API_KEY\n' +
     '  3. 持久配置：写入 ' + CONFIG_FILE + '（内容：{"api_key":"sk-xxx"}，权限 0600）\n' +

@@ -1,5 +1,9 @@
 # LLMNEX Image Skill 配置
 
+## 凭据获取
+
+API Key 在 LLMNEX 官网注册后获取：**https://cn.llmnex.com/**（注册、购买、充值、价格均以官网为准）。拿到 Key 后按下面「凭据」节的三种方式任选其一配置。
+
 ## 凭据
 
 优先级从高到低：

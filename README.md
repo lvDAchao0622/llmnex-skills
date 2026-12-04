@@ -1,0 +1,42 @@
+# llmnex-skills
+
+[LLMNEX](https://cn.llmnex.com) 平台的 agent 技能合集。每个子目录是一个可独立安装的 skill。
+
+## 技能清单
+
+| 技能 | 状态 | 说明 |
+|---|---|---|
+| [llmnex-image-skill](./llmnex-image-skill) | ✅ 可用 | 图片生成与编辑（Gemini 协议 + OpenAI images 协议自动路由） |
+| llmnex-video-skill | 🔜 预留 | 视频生成（待 LLMNEX 平台支持后开发） |
+
+## 安装
+
+一条命令安装到你的 agent（自动识别 WorkBuddy / Claude Code 等宿主目录）：
+
+```bash
+# 安装图片生成 skill
+npx skills add https://github.com/lvDAchao0622/llmnex-skills -s llmnex-image-skill
+```
+
+## 配置
+
+唯一必配项：LLMNEX 平台的 API Key（安装后在 agent 对话里说"保存生图 API Key：sk-xxx"即可）。
+
+详见 [llmnex-image-skill/README.md](./llmnex-image-skill)。
+
+## 目录结构
+
+```
+llmnex-skills/
+├── llmnex-image-skill/     # 图片生成 skill（独立可安装）
+│   ├── SKILL.md            # agent 行为说明书
+│   ├── scripts/generate.js # 核心 CLI（Node 18+，零依赖）
+│   └── references/CONFIG.md
+└── (将来) llmnex-video-skill/  # 视频生成 skill，同结构入驻
+```
+
+新增 skill 的规矩：一个子目录一个 skill，子目录名 = skill 名 = SKILL.md 的 name 字段，安装命令用 `-s <名字>` 选取。
+
+## License
+
+MIT

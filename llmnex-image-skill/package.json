@@ -1,0 +1,26 @@
+{
+  "name": "llmnex-image-skill",
+  "version": "1.0.0",
+  "description": "LLMNEX 平台图片生成 skill（支持 Gemini 与 OpenAI 双协议生图模型）",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "scripts/generate.js",
+  "bin": {
+    "llmnex-image": "scripts/generate.js"
+  },
+  "files": [
+    "SKILL.md",
+    "scripts",
+    "references"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "skill",
+    "image-generation",
+    "llmnex",
+    "gemini",
+    "agent"
+  ]
+}

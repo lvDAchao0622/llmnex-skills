@@ -28,7 +28,7 @@ npx skills add https://github.com/lvDAchao0622/llmnex-skills -s llmnex-image-ski
 
 唯一必配项：LLMNEX 平台的 API Key（安装后在 agent 对话里说"保存生图 API Key：sk-xxx"即可）。
 
-详见 [llmnex-image-skill/README.md](./llmnex-image-skill)。
+详细配置项见 [llmnex-image-skill/references/CONFIG.md](./llmnex-image-skill/references/CONFIG.md)。
 
 ## 目录结构
 
@@ -41,7 +41,7 @@ llmnex-skills/
 └── (将来) llmnex-video-skill/  # 视频生成 skill，同结构入驻
 ```
 
-新增 skill 的规矩：一个子目录一个 skill，子目录名 = skill 名 = SKILL.md 的 name 字段，安装命令用 `-s <名字>` 选取。
+新增 skill 的规矩：一个子目录一个 skill，子目录名 = skill 名 = SKILL.md 的 name 字段，安装命令用 `-s <名字>` 选取；skill 目录保持纯净——只放 SKILL.md 与支持文件（scripts/、references/），给人看的文档一律写在根 README，不进 skill 目录。
 
 ## License
 
